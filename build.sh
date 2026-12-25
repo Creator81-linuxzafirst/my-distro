@@ -16,6 +16,7 @@ mkdir -p config/package-lists config/packages.chroot config/hooks/normal \
 
 cat > config/package-lists/desktop.list.chroot <<'L'
 task-xfce-desktop
+sudo
 live-task-recommended
 calamares
 calamares-settings-debian
@@ -47,6 +48,7 @@ cat > config/hooks/normal/0500-theme.hook.chroot <<'H'
 #!/bin/sh
 set -e
 cd /tmp
+export HOME=/root SUDO_USER=root TERM=xterm
 git clone --depth 1 https://github.com/vinceliuice/WhiteSur-gtk-theme
 git clone --depth 1 https://github.com/vinceliuice/WhiteSur-icon-theme
 ./WhiteSur-gtk-theme/install.sh -d /usr/share/themes -c dark -t orange
