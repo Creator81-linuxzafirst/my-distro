@@ -1,0 +1,13 @@
+name: Build ISO
+on: workflow_dispatch
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker run --privileged --rm -v "$PWD:/w" -w /w debian:trixie bash build.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: my-distro
+          path: iso/*.iso
+          compression-level: 0
